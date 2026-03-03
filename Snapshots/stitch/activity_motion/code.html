@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Athlete Tracker - Activity &amp; Motion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#256af4",
+                        "accent-green": "#0bda5e",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                        "card-dark": "#1a2233",
+                        "border-dark": "#2a364d",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Space Grotesk", sans-serif;
+        }
+        .neo-gradient {
+            background: linear-gradient(180deg, rgba(37, 106, 244, 0.1) 0%, rgba(37, 106, 244, 0) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+<header class="flex items-center justify-between px-6 py-4 sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-border-dark">
+<button class="flex items-center justify-center p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">menu</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight uppercase">Activity &amp; Motion</h1>
+<div class="relative">
+<button class="flex items-center justify-center p-2 rounded-full bg-primary/20 text-primary border border-primary/30">
+<span class="material-symbols-outlined">person</span>
+</button>
+<span class="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-accent-green ring-2 ring-background-dark"></span>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-100 dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">directions_run</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Activity Type</p>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-slate-100">Running</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-green text-sm">trending_up</span>
+<p class="text-accent-green text-sm font-medium">In Progress</p>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-accent-green text-sm">health_and_safety</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Fall Status</p>
+</div>
+<p class="text-xl font-bold text-slate-900 dark:text-slate-100 leading-tight">No Fall Detected</p>
+<div class="mt-2 flex items-center gap-1">
+<div class="h-2 w-2 rounded-full bg-accent-green animate-pulse"></div>
+<p class="text-slate-500 dark:text-slate-400 text-xs">System Active</p>
+</div>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm overflow-hidden relative">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Live Accelerometer</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-slate-900 dark:text-slate-100">2.4</span>
+<span class="text-lg text-slate-500 dark:text-slate-400 font-medium">g-force</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 rounded bg-primary/10 text-primary text-[10px] font-bold border border-primary/20">X: 0.42</span>
+<span class="px-2 py-1 rounded bg-accent-green/10 text-accent-green text-[10px] font-bold border border-accent-green/20">Y: 1.85</span>
+<span class="px-2 py-1 rounded bg-slate-500/10 text-slate-400 text-[10px] font-bold border border-slate-500/20">Z: 0.12</span>
+</div>
+</div>
+<div class="h-40 w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 150">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#256af4" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#256af4" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,100 Q20,110 40,80 T80,90 T120,60 T160,110 T200,40 T240,70 T280,20 T320,60 T360,90 T400,50 L400,150 L0,150 Z" fill="url(#chartGradient)"></path>
+<path d="M0,100 Q20,110 40,80 T80,90 T120,60 T160,110 T200,40 T240,70 T280,20 T320,60 T360,90 T400,50" fill="none" stroke="#256af4" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,80 Q30,60 60,90 T120,40 T180,85 T240,35 T300,75 T360,45 T400,80" fill="none" opacity="0.6" stroke="#0bda5e" stroke-dasharray="4 2" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-4">
+<span class="text-[10px] font-bold text-slate-500 uppercase">Live Buffer</span>
+<div class="flex gap-4">
+<span class="text-[10px] font-bold text-slate-400">-5s</span>
+<span class="text-[10px] font-bold text-slate-400">-4s</span>
+<span class="text-[10px] font-bold text-slate-400">-3s</span>
+<span class="text-[10px] font-bold text-slate-400">-2s</span>
+<span class="text-[10px] font-bold text-slate-400">-1s</span>
+<span class="text-[10px] font-bold text-primary">Now</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-slate-100 dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Step Count</p>
+<span class="material-symbols-outlined text-primary">footprint</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<h3 class="text-4xl font-bold">8,500</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">/ 10,000</p>
+</div>
+<div class="relative w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full shadow-[0_0_10px_rgba(37,106,244,0.5)]" style="width: 85%;"></div>
+</div>
+<p class="mt-3 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-green text-xs">check_circle</span>
+                    85% of daily goal reached
+                </p>
+</div>
+<div class="bg-slate-100 dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Orientation Indicator</p>
+<span class="material-symbols-outlined text-primary">screen_rotation</span>
+</div>
+<div class="flex justify-around items-center h-24">
+<div class="relative flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border-4 border-slate-200 dark:border-slate-800 flex items-center justify-center">
+<div class="w-12 h-1 bg-primary rounded-full transform rotate-[15deg]"></div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Tilt X</span>
+</div>
+<div class="relative flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border-4 border-slate-200 dark:border-slate-800 flex items-center justify-center">
+<div class="w-1 h-12 bg-accent-green rounded-full transform rotate-[-5deg]"></div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Tilt Y</span>
+</div>
+<div class="flex flex-col gap-1 justify-center">
+<div class="text-xs font-bold text-slate-900 dark:text-slate-100">Roll: <span class="text-primary">+12°</span></div>
+<div class="text-xs font-bold text-slate-900 dark:text-slate-100">Pitch: <span class="text-accent-green">-4°</span></div>
+<div class="text-xs font-bold text-slate-900 dark:text-slate-100">Yaw: <span class="text-slate-400">0.2°</span></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="bg-slate-100 dark:bg-card-dark border-t border-slate-200 dark:border-border-dark px-2 pb-6 pt-3 sticky bottom-0 z-20">
+<div class="flex justify-around items-center max-w-lg mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium tracking-tight">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary relative" href="#">
+<div class="absolute -top-1 w-8 h-1 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined fill-1">insights</span>
+<span class="text-[10px] font-bold tracking-tight">Activity</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-medium tracking-tight">Health</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<div class="relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-red-500 border border-card-dark"></span>
+</div>
+<span class="text-[10px] font-medium tracking-tight">Alerts</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium tracking-tight">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>
